@@ -1,0 +1,21 @@
+{
+  "name": "password-manager-server",
+  "version": "1.0.0",
+  "description": "Backend zero-knowledge para o gerenciador de senhas.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.1",
+    "express": "^4.18.2",
+    "index.js": "^0.0.3",
+    "mongoose": "^9.4.1",
+    "node": "^25.9.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

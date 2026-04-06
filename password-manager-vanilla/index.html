@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Senhas Seguro</title>
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CryptoJS (para criptografia AES) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Tela de Autenticação (Senha Mestre) -->
+    <main id="auth-screen" class="screen glass-panel">
+        <div class="header">
+            <i data-lucide="lock" class="icon-brand"></i>
+            <h1>Kryptos</h1>
+            <p>Seu cofre de senhas protegido</p>
+        </div>
+
+        <form id="master-password-form" class="form-group">
+            <div class="input-wrapper">
+                <i data-lucide="key" class="icon"></i>
+                <input type="password" id="master-password" placeholder="Digite sua senha mestre" required autocomplete="off">
+            </div>
+            <button type="submit" class="btn-primary" id="btn-login-text">Acessar Cofre</button>
+        </form>
+        <p id="auth-message" class="message error-text"></p>
+        <p class="hint">Atenção: Se este é seu primeiro acesso, esta senha será cadastrada como Senha Mestre. Não existe recuperação, então não a perca!</p>
+    </main>
+
+    <!-- Tela Principal do Gerenciador -->
+    <main id="dashboard-screen" class="screen hidden">
+        <header class="app-header glass-panel">
+            <div class="header-left">
+                <i data-lucide="shield-check" class="icon-brand-small"></i>
+                <h2>Cofre Kryptos</h2>
+            </div>
+            <button id="btn-lock" class="btn-icon outline" aria-label="Bloquear Cofre">
+                <i data-lucide="lock"></i>
+                <span>Bloquear</span>
+            </button>
+        </header>
+
+        <section class="add-section glass-panel">
+            <h3>Nova Credencial</h3>
+            <form id="add-credential-form" class="flex-form">
+                <div class="input-group">
+                    <label for="app-name">Aplicação</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="box" class="icon"></i>
+                        <input type="text" id="app-name" placeholder="Ex: GitHub, Gmail" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="app-link">Link</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="link" class="icon"></i>
+                        <input type="url" id="app-link" placeholder="https://..." required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="app-user">Usuário / Email</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="user" class="icon"></i>
+                        <input type="text" id="app-user" placeholder="seu-usuario" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="app-pass">Senha</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="key-round" class="icon"></i>
+                        <input type="password" id="app-pass" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password btn-floating" data-target="app-pass" aria-label="Mostrar">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary submit-btn">Adicionar</button>
+            </form>
+        </section>
+
+        <!-- Container da Lista de Senhas -->
+        <section class="list-section">
+            <div class="list-header">
+                <h3>Minhas Credenciais</h3>
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="icon"></i>
+                    <input type="text" id="search-input" placeholder="Pesquisar...">
+                </div>
+            </div>
+
+            <div id="credentials-list" class="credentials-grid">
+                <!-- Cartões serão gerados via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Notificações Toast -->
+    <div id="toast-container"></div>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+</body>
+</html>
